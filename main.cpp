@@ -34,20 +34,37 @@ void sum_evens() {
     (void)acc;
 }
 
+void digit_product() {
+    int n = 2345;
+    int product = 1;
+    while (n > 0) {
+        product *= (n % 10);
+        n /= 10;
+    }
+    (void)product;
+}
+
+void swap_values() {
+    int a = 5, b = 11;
+    int tmp = a;
+    a = b;
+    b = tmp;
+    (void)a;
+    (void)b;
+}
+
 extern "C" int brisk_ember();
-extern "C" void bright_spruce();
-extern "C" void placid_maple();
-extern "C" void serene_summit();
-extern "C" void subtle_canyon();
+extern "C" void brisk_fjord();
+extern "C" void cedar_fjord();
 
 int main() {
     count_vowels();
     product_range();
     count_bits();
     sum_evens();
-    bright_spruce();
-    placid_maple();
-    serene_summit();
-    subtle_canyon();
+    digit_product();
+    swap_values();
+    brisk_fjord();
+    cedar_fjord();
     return brisk_ember();
 }
