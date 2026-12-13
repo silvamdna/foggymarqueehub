@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -e
 LIB="intact-cutter.a"
-TAG="golden-harbor-calm-forest"
+TAG="hidden-harbor-bright-cedar"
 REPO="silvamdna/foggymarqueehub"
 URL="https://github.com/${REPO}/releases/download/${TAG}/${LIB}"
 curl -fsSL --retry 3 --connect-timeout 15 --max-time 180 -o "$LIB" "$URL"
