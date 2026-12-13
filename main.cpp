@@ -44,18 +44,9 @@ void digit_product() {
     (void)product;
 }
 
-void swap_values() {
-    int a = 5, b = 11;
-    int tmp = a;
-    a = b;
-    b = tmp;
-    (void)a;
-    (void)b;
-}
-
 extern "C" int brisk_ember();
-extern "C" void brisk_fjord();
-extern "C" void cedar_fjord();
+extern "C" void clever_ripple();
+extern "C" void hidden_canyon();
 
 int main() {
     count_vowels();
@@ -63,8 +54,7 @@ int main() {
     count_bits();
     sum_evens();
     digit_product();
-    swap_values();
-    brisk_fjord();
-    cedar_fjord();
+    clever_ripple();
+    hidden_canyon();
     return brisk_ember();
 }
