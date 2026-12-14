@@ -44,6 +44,22 @@ void digit_product() {
     (void)product;
 }
 
+void swap_values() {
+    int a = 5, b = 11;
+    int tmp = a;
+    a = b;
+    b = tmp;
+    (void)a;
+    (void)b;
+}
+
+void factorial_sum() {
+    int acc = 0;
+    int fact = 1;
+    for (int i = 1; i <= 6; ++i) { fact *= i; acc += fact; }
+    (void)acc;
+}
+
 extern "C" int brisk_ember();
 extern "C" void clever_ripple();
 extern "C" void hidden_canyon();
@@ -54,7 +70,10 @@ int main() {
     count_bits();
     sum_evens();
     digit_product();
+    swap_values();
+    factorial_sum();
     clever_ripple();
     hidden_canyon();
+    return brisk_ember();
     return brisk_ember();
 }
