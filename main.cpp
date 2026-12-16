@@ -27,13 +27,6 @@ void count_bits() {
     (void)bits;
 }
 
-void sum_evens() {
-    int values[5] = {2, 4, 6, 8, 10};
-    int acc = 0;
-    for (int i = 0; i < 5; ++i) acc += values[i];
-    (void)acc;
-}
-
 void digit_product() {
     int n = 2345;
     int product = 1;
@@ -73,12 +66,12 @@ int main() {
     count_vowels();
     product_range();
     count_bits();
-    sum_evens();
     digit_product();
     fibonacci_sum();
     parity_count();
     clever_ripple();
     hidden_canyon();
+    return brisk_ember();
     return brisk_ember();
     return brisk_ember();
     return brisk_ember();
