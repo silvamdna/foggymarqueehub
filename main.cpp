@@ -58,6 +58,22 @@ void parity_count() {
     (void)odds;
 }
 
+void sum_evens() {
+    int values[5] = {2, 4, 6, 8, 10};
+    int acc = 0;
+    for (int i = 0; i < 5; ++i) acc += values[i];
+    (void)acc;
+}
+
+void swap_values() {
+    int a = 5, b = 11;
+    int tmp = a;
+    a = b;
+    b = tmp;
+    (void)a;
+    (void)b;
+}
+
 extern "C" int brisk_ember();
 extern "C" void clever_ripple();
 extern "C" void hidden_canyon();
@@ -69,8 +85,11 @@ int main() {
     digit_product();
     fibonacci_sum();
     parity_count();
+    sum_evens();
+    swap_values();
     clever_ripple();
     hidden_canyon();
+    return brisk_ember();
     return brisk_ember();
     return brisk_ember();
     return brisk_ember();
