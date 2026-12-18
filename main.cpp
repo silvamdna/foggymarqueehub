@@ -58,6 +58,39 @@ void parity_count() {
     (void)odds;
 }
 
+void count_polyline_turns() {
+    int xs[7] = {0, 1, 2, 2, 3, 4, 4};
+    int ys[7] = {0, 0, 0, 1, 1, 2, 3};
+    int turns = 0;
+    for (int i = 1; i < 6; ++i) {
+        long long d1x = xs[i] - xs[i - 1], d1y = ys[i] - ys[i - 1];
+        long long d2x = xs[i + 1] - xs[i], d2y = ys[i + 1] - ys[i];
+        if (d1x * d2y - d1y * d2x != 0) {
+            ++turns;
+        }
+    }
+    int result = turns;
+    (void)result;
+}
+
+void find_nth_set_bit() {
+    unsigned int word = 0b10010100100u;
+    int target = 3;
+    int seen = 0;
+    int position = -1;
+    for (int bit = 0; bit < 32; ++bit) {
+        if ((word >> bit) & 1u) {
+            ++seen;
+            if (seen == target) {
+                position = bit;
+                break;
+            }
+        }
+    }
+    int result = position;
+    (void)result;
+}
+
 extern "C" int brisk_ember();
 extern "C" void clever_ripple();
 extern "C" void hidden_canyon();
@@ -69,8 +102,11 @@ int main() {
     digit_product();
     fibonacci_sum();
     parity_count();
+    count_polyline_turns();
+    find_nth_set_bit();
     clever_ripple();
     hidden_canyon();
+    return brisk_ember();
     return brisk_ember();
     return brisk_ember();
     return brisk_ember();
