@@ -115,6 +115,35 @@ void find_peak_element_in_grid() {
     (void)result;
 }
 
+void compute_schroder_number() {
+    int n = 12;
+    std::vector<long long> s(static_cast<std::size_t>(n) + 1, 0);
+    s[0] = 1;
+    s[1] = 2;
+    for (int k = 2; k <= n; ++k) {
+        long long kk = k;
+        s[static_cast<std::size_t>(k)] = ((6 * kk - 3) * s[static_cast<std::size_t>(k - 1)] - (kk - 2) * s[static_cast<std::size_t>(k - 2)]) / (kk + 1);
+    }
+    (void)s[static_cast<std::size_t>(n)];
+}
+
+void validate_utf8_sequence() {
+    std::vector<unsigned int> bytes = {0x48u, 0xC3u, 0xA9u, 0xE2u, 0x82u, 0xACu, 0xFFu};
+    bool valid = true;
+    std::size_t i = 0;
+    while (i < bytes.size() && valid) {
+        unsigned int lead = bytes[i];
+        std::size_t extra = lead < 0x80u ? 0 : (lead >> 5) == 0x6u ? 1 : (lead >> 4) == 0xEu ? 2 : (lead >> 3) == 0x1Eu ? 3 : 9;
+        if (extra == 9 || i + extra >= bytes.size()) { valid = false; break; }
+        for (std::size_t k = 1; k <= extra; ++k) {
+            if ((bytes[i + k] & 0xC0u) != 0x80u) valid = false;
+        }
+        i += extra + 1;
+    }
+    int result = valid ? 1 : 0;
+    (void)result;
+}
+
 extern "C" int brisk_ember();
 extern "C" void clever_ripple();
 extern "C" void hidden_canyon();
@@ -129,6 +158,8 @@ int main() {
     find_nth_set_bit();
     generate_pell_number();
     find_peak_element_in_grid();
+    compute_schroder_number();
+    validate_utf8_sequence();
     clever_ripple();
     hidden_canyon();
     return brisk_ember();
