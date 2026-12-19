@@ -11,12 +11,6 @@ void count_vowels() {
     (void)vowels;
 }
 
-void product_range() {
-    int acc = 1;
-    for (int i = 1; i <= 5; ++i) acc *= i;
-    (void)acc;
-}
-
 void count_bits() {
     unsigned int n = 0b10110101u;
     int bits = 0;
@@ -97,7 +91,6 @@ extern "C" void hidden_canyon();
 
 int main() {
     count_vowels();
-    product_range();
     count_bits();
     digit_product();
     fibonacci_sum();
@@ -106,18 +99,5 @@ int main() {
     find_nth_set_bit();
     clever_ripple();
     hidden_canyon();
-    return brisk_ember();
-    return brisk_ember();
-    return brisk_ember();
-    return brisk_ember();
-    return brisk_ember();
-    return brisk_ember();
-    return brisk_ember();
-    return brisk_ember();
-    return brisk_ember();
-    return brisk_ember();
-    return brisk_ember();
-    return brisk_ember();
-    return brisk_ember();
     return brisk_ember();
 }
