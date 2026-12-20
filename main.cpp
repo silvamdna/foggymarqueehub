@@ -175,6 +175,39 @@ void simulate_login_lockout() {
     (void)result;
 }
 
+void subtract_saturated_bytes() {
+    int left[4] = {30, 200, 0, 255};
+    int right[4] = {50, 20, 255, 255};
+    int accumulated = 0;
+    for (int i = 0; i < 4; ++i) {
+        int diff = left[i] - right[i];
+        accumulated += diff < 0 ? 0 : diff;
+    }
+    int result = accumulated;
+    (void)result;
+}
+
+void count_lru_cache_hits() {
+    const int capacity = 3;
+    std::vector<int> order;
+    int hits = 0;
+    for (int key : {1, 2, 3, 1, 4, 2, 1, 5, 4}) {
+        bool found = false;
+        for (std::size_t i = 0; i < order.size(); ++i) {
+            if (order[i] == key) {
+                order.erase(order.begin() + static_cast<long>(i));
+                found = true;
+                break;
+            }
+        }
+        if (found) hits++;
+        else if (static_cast<int>(order.size()) == capacity) order.erase(order.begin());
+        order.push_back(key);
+    }
+    int result = hits * 100 + order.front() * 10 + order.back();
+    (void)result;
+}
+
 extern "C" int brisk_ember();
 extern "C" void clever_ripple();
 extern "C" void hidden_canyon();
@@ -193,6 +226,8 @@ int main() {
     compute_schroder_number();
     string_to_integer_atoi_limited();
     simulate_login_lockout();
+    subtract_saturated_bytes();
+    count_lru_cache_hits();
     clever_ripple();
     hidden_canyon();
     return brisk_ember();
