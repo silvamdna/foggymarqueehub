@@ -144,6 +144,37 @@ void compute_schroder_number() {
     (void)s[static_cast<std::size_t>(n)];
 }
 
+void string_to_integer_atoi_limited() {
+    std::string s = "  +0042 with words";
+    std::size_t i = s.find_first_not_of(' ');
+    if (i == std::string::npos) i = s.size();
+    int sign = 1;
+    if (i < s.size() && (s[i] == '-' || s[i] == '+')) sign = (s[i++] == '-') ? -1 : 1;
+    long long value = 0;
+    while (i < s.size() && s[i] >= '0' && s[i] <= '9') {
+        value = value * 10 + (s[i++] - '0');
+        if (value > 2147483648LL) { value = 2147483648LL; break; }
+    }
+    long long result = sign * value;
+    if (result > 2147483647LL) result = 2147483647LL;
+    if (result < -2147483648LL) result = -2147483648LL;
+    (void)result;
+}
+
+void simulate_login_lockout() {
+    std::string attempts = "FFFSFFFSFFFFSFS";
+    int consecutive_failures = 0;
+    int locked_until = -1;
+    int successes = 0, denied = 0;
+    for (int tick = 0; tick < static_cast<int>(attempts.size()); ++tick) {
+        if (tick < locked_until) { denied++; continue; }
+        if (attempts[tick] == 'S') { successes++; consecutive_failures = 0; }
+        else if (++consecutive_failures >= 3) { locked_until = tick + 3; consecutive_failures = 0; }
+    }
+    int result = successes * 100 + denied;
+    (void)result;
+}
+
 extern "C" int brisk_ember();
 extern "C" void clever_ripple();
 extern "C" void hidden_canyon();
@@ -160,6 +191,8 @@ int main() {
     validate_utf8_sequence();
     find_peak_element_in_grid();
     compute_schroder_number();
+    string_to_integer_atoi_limited();
+    simulate_login_lockout();
     clever_ripple();
     hidden_canyon();
     return brisk_ember();
