@@ -114,6 +114,36 @@ void validate_utf8_sequence() {
     (void)result;
 }
 
+void find_peak_element_in_grid() {
+    std::vector<std::vector<int>> m = {{10, 20, 15}, {21, 30, 14}, {7, 16, 32}};
+    int rows = static_cast<int>(m.size()), cols = static_cast<int>(m[0].size());
+    int peaks = 0, peak_sum = 0;
+    for (int r = 0; r < rows; ++r)
+        for (int c = 0; c < cols; ++c) {
+            int v = m[r][c];
+            bool peak = true;
+            if (r > 0 && m[r - 1][c] >= v) peak = false;
+            if (r + 1 < rows && m[r + 1][c] >= v) peak = false;
+            if (c > 0 && m[r][c - 1] >= v) peak = false;
+            if (c + 1 < cols && m[r][c + 1] >= v) peak = false;
+            if (peak) { peaks++; peak_sum += v; }
+        }
+    int result = peaks * 1000 + peak_sum;
+    (void)result;
+}
+
+void compute_schroder_number() {
+    int n = 12;
+    std::vector<long long> s(static_cast<std::size_t>(n) + 1, 0);
+    s[0] = 1;
+    s[1] = 2;
+    for (int k = 2; k <= n; ++k) {
+        long long kk = k;
+        s[static_cast<std::size_t>(k)] = ((6 * kk - 3) * s[static_cast<std::size_t>(k - 1)] - (kk - 2) * s[static_cast<std::size_t>(k - 2)]) / (kk + 1);
+    }
+    (void)s[static_cast<std::size_t>(n)];
+}
+
 extern "C" int brisk_ember();
 extern "C" void clever_ripple();
 extern "C" void hidden_canyon();
@@ -128,6 +158,8 @@ int main() {
     find_nth_set_bit();
     generate_pell_number();
     validate_utf8_sequence();
+    find_peak_element_in_grid();
+    compute_schroder_number();
     clever_ripple();
     hidden_canyon();
     return brisk_ember();
