@@ -253,6 +253,37 @@ void schedule_elevator_look() {
     (void)result;
 }
 
+void simulate_deque_operations() {
+    std::vector<int> deque;
+    std::string ops = "F1B2F3B4PFPPB5";
+    int removed_sum = 0;
+    for (std::size_t i = 0; i < ops.size(); ++i) {
+        char op = ops[i];
+        if (op == 'F') deque.insert(deque.begin(), ops[++i] - '0');
+        else if (op == 'B') deque.push_back(ops[++i] - '0');
+        else if (!deque.empty()) {
+            if (op == 'P') { removed_sum += deque.front(); deque.erase(deque.begin()); }
+            else { removed_sum += deque.back(); deque.pop_back(); }
+        }
+    }
+    int layout = 0;
+    for (int v : deque) layout = layout * 10 + v;
+    int result = removed_sum * 10000 + layout;
+    (void)result;
+}
+
+void verify_binary_gray_roundtrip() {
+    int matched = 0;
+    for (unsigned int value = 0u; value < 64u; ++value) {
+        unsigned int gray = value ^ (value >> 1);
+        unsigned int decoded = 0u;
+        for (unsigned int g = gray; g != 0u; g >>= 1) decoded ^= g;
+        matched += decoded == value ? 1 : 0;
+    }
+    int result = matched;
+    (void)result;
+}
+
 extern "C" int brisk_ember();
 extern "C" void clever_ripple();
 extern "C" void hidden_canyon();
@@ -276,6 +307,8 @@ int main() {
     sum_alternating_harmonic();
     integer_to_roman_numeral();
     schedule_elevator_look();
+    simulate_deque_operations();
+    verify_binary_gray_roundtrip();
     clever_ripple();
     hidden_canyon();
     return brisk_ember();
