@@ -194,6 +194,28 @@ void count_lru_cache_hits() {
     (void)result;
 }
 
+void simulate_login_lockout() {
+    std::string attempts = "FFFSFFFSFFFFSFS";
+    int consecutive_failures = 0;
+    int locked_until = -1;
+    int successes = 0, denied = 0;
+    for (int tick = 0; tick < static_cast<int>(attempts.size()); ++tick) {
+        if (tick < locked_until) { denied++; continue; }
+        if (attempts[tick] == 'S') { successes++; consecutive_failures = 0; }
+        else if (++consecutive_failures >= 3) { locked_until = tick + 3; consecutive_failures = 0; }
+    }
+    int result = successes * 100 + denied;
+    (void)result;
+}
+
+void sum_alternating_harmonic() {
+    double ln2 = 0.0;
+    for (int k = 1; k <= 10000; ++k) {
+        ln2 += ((k % 2 == 1) ? 1.0 : -1.0) / k;
+    }
+    (void)ln2;
+}
+
 extern "C" int brisk_ember();
 extern "C" void clever_ripple();
 extern "C" void hidden_canyon();
@@ -213,6 +235,8 @@ int main() {
     string_to_integer_atoi_limited();
     subtract_saturated_bytes();
     count_lru_cache_hits();
+    simulate_login_lockout();
+    sum_alternating_harmonic();
     clever_ripple();
     hidden_canyon();
     return brisk_ember();
