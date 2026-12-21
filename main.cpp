@@ -161,20 +161,6 @@ void string_to_integer_atoi_limited() {
     (void)result;
 }
 
-void simulate_login_lockout() {
-    std::string attempts = "FFFSFFFSFFFFSFS";
-    int consecutive_failures = 0;
-    int locked_until = -1;
-    int successes = 0, denied = 0;
-    for (int tick = 0; tick < static_cast<int>(attempts.size()); ++tick) {
-        if (tick < locked_until) { denied++; continue; }
-        if (attempts[tick] == 'S') { successes++; consecutive_failures = 0; }
-        else if (++consecutive_failures >= 3) { locked_until = tick + 3; consecutive_failures = 0; }
-    }
-    int result = successes * 100 + denied;
-    (void)result;
-}
-
 void subtract_saturated_bytes() {
     int left[4] = {30, 200, 0, 255};
     int right[4] = {50, 20, 255, 255};
@@ -225,7 +211,6 @@ int main() {
     find_peak_element_in_grid();
     compute_schroder_number();
     string_to_integer_atoi_limited();
-    simulate_login_lockout();
     subtract_saturated_bytes();
     count_lru_cache_hits();
     clever_ripple();
