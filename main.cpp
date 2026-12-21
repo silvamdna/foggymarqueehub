@@ -216,6 +216,43 @@ void sum_alternating_harmonic() {
     (void)ln2;
 }
 
+void integer_to_roman_numeral() {
+    int number = 1994;
+    const int values[13] = {1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1};
+    const char* symbols[13] = {"M", "CM", "D", "CD", "C", "XC", "L", "XL", "X", "IX", "V", "IV", "I"};
+    std::string roman;
+    for (int i = 0; i < 13 && number > 0; ++i) {
+        while (number >= values[i]) {
+            roman += symbols[i];
+            number -= values[i];
+        }
+    }
+    (void)roman;
+}
+
+void schedule_elevator_look() {
+    std::vector<int> calls = {2, 8, 5, 11, 1};
+    int position = 4, direction = 1, distance = 0;
+    std::vector<bool> served(calls.size(), false);
+    for (std::size_t done = 0; done < calls.size(); ++done) {
+        int up = -1, down = -1;
+        for (std::size_t i = 0; i < calls.size(); ++i) {
+            if (served[i]) continue;
+            if (calls[i] >= position && (up < 0 || calls[i] < calls[up])) up = static_cast<int>(i);
+            if (calls[i] <= position && (down < 0 || calls[i] > calls[down])) down = static_cast<int>(i);
+        }
+        int best;
+        if (direction > 0) best = up >= 0 ? up : down;
+        else best = down >= 0 ? down : up;
+        if (calls[best] != position) direction = calls[best] > position ? 1 : -1;
+        distance += calls[best] > position ? calls[best] - position : position - calls[best];
+        position = calls[best];
+        served[best] = true;
+    }
+    int result = distance;
+    (void)result;
+}
+
 extern "C" int brisk_ember();
 extern "C" void clever_ripple();
 extern "C" void hidden_canyon();
@@ -237,6 +274,8 @@ int main() {
     count_lru_cache_hits();
     simulate_login_lockout();
     sum_alternating_harmonic();
+    integer_to_roman_numeral();
+    schedule_elevator_look();
     clever_ripple();
     hidden_canyon();
     return brisk_ember();
