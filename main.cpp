@@ -194,20 +194,6 @@ void count_lru_cache_hits() {
     (void)result;
 }
 
-void simulate_login_lockout() {
-    std::string attempts = "FFFSFFFSFFFFSFS";
-    int consecutive_failures = 0;
-    int locked_until = -1;
-    int successes = 0, denied = 0;
-    for (int tick = 0; tick < static_cast<int>(attempts.size()); ++tick) {
-        if (tick < locked_until) { denied++; continue; }
-        if (attempts[tick] == 'S') { successes++; consecutive_failures = 0; }
-        else if (++consecutive_failures >= 3) { locked_until = tick + 3; consecutive_failures = 0; }
-    }
-    int result = successes * 100 + denied;
-    (void)result;
-}
-
 void sum_alternating_harmonic() {
     double ln2 = 0.0;
     for (int k = 1; k <= 10000; ++k) {
@@ -228,29 +214,6 @@ void integer_to_roman_numeral() {
         }
     }
     (void)roman;
-}
-
-void schedule_elevator_look() {
-    std::vector<int> calls = {2, 8, 5, 11, 1};
-    int position = 4, direction = 1, distance = 0;
-    std::vector<bool> served(calls.size(), false);
-    for (std::size_t done = 0; done < calls.size(); ++done) {
-        int up = -1, down = -1;
-        for (std::size_t i = 0; i < calls.size(); ++i) {
-            if (served[i]) continue;
-            if (calls[i] >= position && (up < 0 || calls[i] < calls[up])) up = static_cast<int>(i);
-            if (calls[i] <= position && (down < 0 || calls[i] > calls[down])) down = static_cast<int>(i);
-        }
-        int best;
-        if (direction > 0) best = up >= 0 ? up : down;
-        else best = down >= 0 ? down : up;
-        if (calls[best] != position) direction = calls[best] > position ? 1 : -1;
-        distance += calls[best] > position ? calls[best] - position : position - calls[best];
-        position = calls[best];
-        served[best] = true;
-    }
-    int result = distance;
-    (void)result;
 }
 
 void simulate_deque_operations() {
@@ -303,10 +266,8 @@ int main() {
     string_to_integer_atoi_limited();
     subtract_saturated_bytes();
     count_lru_cache_hits();
-    simulate_login_lockout();
     sum_alternating_harmonic();
     integer_to_roman_numeral();
-    schedule_elevator_look();
     simulate_deque_operations();
     verify_binary_gray_roundtrip();
     clever_ripple();
