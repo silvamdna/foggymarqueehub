@@ -297,29 +297,6 @@ void lowercase_ascii_letters() {
     (void)quiet;
 }
 
-void patience_sort_piles() {
-    std::vector<int> cards = {4, 8, 1, 6, 3, 7, 2, 5};
-    std::vector<std::vector<int>> piles;
-    for (int card : cards) {
-        std::size_t chosen = piles.size();
-        for (std::size_t p = 0; p < piles.size(); ++p)
-            if (piles[p].back() >= card) { chosen = p; break; }
-        if (chosen == piles.size()) piles.push_back(std::vector<int>());
-        piles[chosen].push_back(card);
-    }
-    std::vector<int> sorted;
-    while (sorted.size() < cards.size()) {
-        std::size_t best = piles.size();
-        for (std::size_t p = 0; p < piles.size(); ++p)
-            if (!piles[p].empty() && (best == piles.size() || piles[p].back() < piles[best].back())) best = p;
-        sorted.push_back(piles[best].back());
-        piles[best].pop_back();
-    }
-    std::size_t pile_count = piles.size();
-    (void)pile_count;
-    (void)sorted.back();
-}
-
 extern "C" int brisk_ember();
 extern "C" void clever_ripple();
 extern "C" void hidden_canyon();
@@ -346,7 +323,6 @@ int main() {
     simulate_login_lockout();
     schedule_elevator_look();
     lowercase_ascii_letters();
-    patience_sort_piles();
     clever_ripple();
     hidden_canyon();
     return brisk_ember();
